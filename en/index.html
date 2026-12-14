@@ -84,6 +84,38 @@
   .servicio h3 { font-size: 1.08rem; margin-bottom: 8px; font-weight: 700; }
   .servicio p { color: var(--muted); font-size: .93rem; }
   section.plana { padding: 90px 0; border-top: 1px solid var(--border); }
+
+  /* En prensa */
+  .prensa-nota {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center;
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+    border: 1px solid var(--border); border-radius: 24px; padding: 36px;
+  }
+  .prensa-nota::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--naranja), transparent); opacity: .8;
+  }
+  .prensa-cifra { text-align: center; padding-right: 34px; border-right: 1px solid var(--border); }
+  .prensa-cifra b {
+    display: block; font-size: clamp(2.4rem, 6vw, 3.3rem); font-weight: 800; letter-spacing: -.04em;
+    background: linear-gradient(90deg, var(--naranja), var(--rosa));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .prensa-cifra span { color: var(--muted); font-size: .84rem; }
+  .prensa-medio { color: var(--naranja); font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .prensa-titular {
+    font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    font-weight: 700; line-height: 1.25; letter-spacing: -.01em; margin: 10px 0 12px;
+  }
+  .prensa-titular a { color: var(--text); text-decoration: none; }
+  .prensa-titular a:hover { text-decoration: underline; text-decoration-color: var(--naranja); }
+  .prensa-nota p.resumen { color: var(--muted); font-size: .95rem; max-width: 620px; }
+  .prensa-enlaces { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  @media (max-width: 680px) {
+    .prensa-nota { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px; }
+    .prensa-cifra { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+  }
   .contacto-caja {
     text-align: center; border-radius: 28px; padding: 70px 30px;
     background:
@@ -116,6 +148,7 @@
           <a href="https://robertoblanco-lab.github.io/gemelos/"><img src="../img/gemelos-icon.svg" alt=""><span>Earth Twins<small>Web tool · 6,336 exoplanets</small></span></a>
         </div>
       </div>
+      <a href="#prensa">Press</a>
       <a href="#servicios">Services</a>
       <a href="#contacto">Contact</a>
       <span class="idiomas"><a href="../index.html" id="lang-es">ES</a><b>EN</b></span>
@@ -267,6 +300,32 @@
         <div class="pastilla"><i></i> Available in Europe and the US</div>
         <a class="btn btn-ghost" href="https://apps.apple.com/developer/roberto-blanco-gomez/id1824789786" target="_blank" rel="noopener">Open my developer page</a>
       </div>
+  </div>
+</section>
+
+<!-- ── IN THE PRESS ───────────────────────────────────────────────────
+     Diario de León article on the Lebesgue bound (Dec 2026). Same block as
+     the Spanish page; the headline stays in Spanish, as published. -->
+<section class="plana" id="prensa">
+  <div class="wrap">
+    <div class="titulo-seccion rev">
+      <h2>In the press</h2>
+      <p>Besides apps, I do research with my own computing labs.</p>
+    </div>
+    <article class="prensa-nota rev">
+      <div class="prensa-cifra"><b>0.8372</b><span>lower bound · Lebesgue</span></div>
+      <div>
+        <div class="prensa-medio">Diario de León (Spain) · Front page · December 2026</div>
+        <h3 class="prensa-titular" lang="es">
+          <a href="https://www.diariodeleon.es/leon/261214/2106052/informatico-asturias-logra-leon-mejor-resultado-enigma-geometrico-resolver-1914.html" target="_blank" rel="noopener">Un informático de Asturias logra desde León el mejor resultado de un enigma geométrico sin resolver desde 1914</a>
+        </h3>
+        <p class="resumen">“A computer scientist from Asturias achieves, from León, the best result on a geometric puzzle unsolved since 1914.” Lebesgue’s universal covering problem has been open since 1914. With my own computing labs I raised its lower bound to 0.8372, and since 12 December it has been the best known value in Terence Tao’s international table of optimization constants.</p>
+        <div class="prensa-enlaces">
+          <a class="btn btn-primary" style="--acc:var(--naranja)" href="https://www.diariodeleon.es/leon/261214/2106052/informatico-asturias-logra-leon-mejor-resultado-enigma-geometrico-resolver-1914.html" target="_blank" rel="noopener">Read the article (Spanish)</a>
+          <a class="btn btn-ghost" href="https://teorth.github.io/optimizationproblems/constants/13b.html" target="_blank" rel="noopener">See Tao’s table</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
